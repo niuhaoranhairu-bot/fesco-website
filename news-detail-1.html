@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>新闻详情 - 北京国际人力资本集团</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-red: #E60012;
+            --light-gray: #F5F5F7;
+            --medium-gray: #86868B;
+            --dark-gray: #1D1D1F;
+            --white: #FFFFFF;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Helvetica Neue', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            color: var(--dark-gray);
+            line-height: 1.8;
+            background: var(--white);
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 80px;
+            background: rgba\(255, 255, 255, 0\.8\);
+            backdrop-filter: saturate\(180%\) blur\(20px\);
+            -webkit-backdrop-filter: saturate\(180%\) blur\(20px\);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 32px;
+            border-bottom: 1px solid rgba\(0, 0, 0, 0\.1\);
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-logo img {
+            height: 80px;
+            width: auto;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark-gray);
+            font-size: 12px;
+            font-weight: 400;
+            opacity: 0.8;
+            transition: opacity 0.3s;
+        }
+
+        .nav-links a:hover {
+            opacity: 1;
+        }
+
+        /* Breadcrumb */
+        .breadcrumb {
+    padding-top: 120px;
+            padding: 80px 24px 40px;
+            max-width: 900px;
+            margin: 0 auto;
+            font-size: 14px;
+            color: var(--medium-gray);
+        }
+
+        .breadcrumb a {
+            color: var(--primary-red);
+            text-decoration: none;
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        /* Article Header */
+        .article-header {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 24px 40px;
+        }
+
+        .article-meta {
+            font-size: 16px;
+            color: var(--primary-red);
+            margin-bottom: 20px;
+        }
+
+        .article-header h1 {
+            font-size: 48px;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 32px;
+        }
+
+        .article-info {
+            display: flex;
+            gap: 40px;
+            font-size: 16px;
+            color: var(--medium-gray);
+        }
+
+        /* Featured Image */
+        .featured-image {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px 60px;
+        }
+
+        .featured-image img {
+            width: 100%;
+            height: auto;
+            border-radius: 24px;
+        }
+
+        /* Article Content */
+        .article-content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 24px 80px;
+            font-size: 17px;
+        }
+
+        .article-content p {
+            margin-bottom: 24px;
+            text-align: justify;
+        }
+
+        .article-content h2 {
+            font-size: 28px;
+            font-weight: 600;
+            margin: 48px 0 24px;
+        }
+
+        .article-content ul {
+            margin: 24px 0;
+            padding-left: 24px;
+        }
+
+        .article-content li {
+            margin-bottom: 12px;
+        }
+
+        /* Related News */
+        .related-news {
+            background: var(--light-gray);
+            padding: 80px 24px;
+        }
+
+        .related-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            margin-bottom: 48px;
+        }
+
+        .section-header h2 {
+            font-size: 32px;
+            font-weight: 700;
+        }
+
+        .related-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+        }
+
+        .related-card {
+            background: var(--white);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .related-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .related-image {
+            height: 80px;
+            background: var(--light-gray);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+        }
+
+        .related-content {
+            padding: 24px;
+        }
+
+        .related-date {
+            font-size: 13px;
+            color: var(--primary-red);
+            margin-bottom: 8px;
+        }
+
+        .related-content h3 {
+            font-size: 16px;
+            font-weight: 600;
+            line-height: 1.4;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--light-gray);
+            padding: 80px 24px 40px;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 60px;
+            margin-bottom: 60px;
+        }
+
+        .footer-brand h3 {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .footer-brand h3 span {
+            color: var(--primary-red);
+        }
+
+        .footer-brand p {
+            font-size: 14px;
+            color: var(--medium-gray);
+            line-height: 1.7;
+        }
+
+        .footer-links h4 {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            text-decoration: none;
+            color: var(--medium-gray);
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary-red);
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-top: 40px;
+            border-top: 1px solid rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+            color: var(--medium-gray);
+        }
+
+        @media (max-width: 1024px) {
+            .related-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .article-header h1 {
+                font-size: 32px;
+            }
+            
+            .related-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <a href="index.html" class="nav-logo">
+            <img src="images/brand-logo.png" alt="FESCO">
+        </a>
+        <ul class="nav-links">
+            <li><a href="index.html#about">关于我们</a></li>
+            <li><a href="index.html#services">主营业务</a></li>
+            <li><a href="index.html#history">发展历程</a></li>
+            <li><a href="news.html">新闻动态</a></li>
+            <li><a href="investor.html">投资者关系</a></li>
+            <li><a href="career.html">人才招聘</a></li>
+            <li><a href="contact.html">联系我们</a></li>
+        </ul>
+    </nav>
+
+    <!-- Breadcrumb -->
+    <section class="breadcrumb">
+        <a href="index.html">首页</a> / <a href="news.html">新闻动态</a> / 新闻详情
+    </section>
+
+    <!-- Article Header -->
+    <section class="article-header">
+        <div class="article-meta">2026年1月22日</div>
+        <h1>北京国际人力与顺禧基金开展座谈交流，共谋协同发展新篇章</h1>
+        <div class="article-info">
+            <span>来源：FESCO</span>
+            <span>阅读：1,234次</span>
+        </div>
+    </section>
+
+    <!-- Featured Image -->
+    <section class="featured-image">
+        <img src="images/news-1.jpg" alt="北京国际人力与顺禧基金座谈交流">
+    </section>
+
+    <!-- Article Content -->
+    <article class="article-content">
+        <p>近日，北京国际人力资本集团与顺禧基金开展座谈交流，双方就未来合作方向进行了深入探讨，共同展望协同发展的美好愿景。</p>
+        
+        <p>座谈会上，双方介绍了各自的发展历程、业务布局和未来规划，并就人力资源服务领域的合作机会进行了详细交流。双方一致认为，在当前经济形势下，加强跨领域合作、实现资源共享和优势互补具有重要意义。</p>
+        
+        <h2>深化合作共识</h2>
+        <p>通过本次座谈，双方就以下方面达成了合作共识：</p>
+        <ul>
+            <li>共同探索人力资源服务创新模式</li>
+            <li>加强在人才发展领域的深度合作</li>
+            <li>推动产业资本与人力资源服务的有机结合</li>
+            <li>为客户提供更加全面、专业的服务解决方案</li>
+        </ul>
+
+        <p>北京国际人力表示，将充分发挥自身在人力资源服务领域的专业优势和丰富经验，与顺禧基金开展全方位、多层次的合作，共同推动行业发展，为客户创造更大价值。</p>
+
+        <h2>展望未来</h2>
+        <p>展望未来，双方将以此次座谈为契机，建立常态化沟通机制，持续深化合作内容，拓展合作领域，共同书写协同发展的新篇章。</p>
+        
+        <p>本次座谈交流是北京国际人力积极拓展外部合作、推动业务发展的重要举措，也是公司践行"成为最可信赖的全球人力资源服务伙伴"愿景的具体体现。</p>
+    </article>
+
+    <!-- Related News -->
+    <section class="related-news">
+        <div class="related-container">
+            <div class="section-header">
+                <h2>相关新闻</h2>
+            </div>
+            <div class="related-grid">
+                <a href="news-detail-2.html" class="related-card">
+                    <div class="related-image" style="background: url('images/handshake.jpg') center/cover;"></div>
+                    <div class="related-content">
+                        <div class="related-date">2024年12月</div>
+                        <h3>北京国管党委书记、董事长潘金峰同瑞士德科集团董事长邓敬熙会谈</h3>
+                    </div>
+                </a>
+                <a href="news-detail-3.html" class="related-card">
+                    <div class="related-image" style="background: url('images/news-1.jpg') center/cover;"></div>
+                    <div class="related-content">
+                        <div class="related-date">2024年12月</div>
+                        <h3>北京国际人力荣获"2024年上市公司文化建设优秀实践案例"奖项</h3>
+                    </div>
+                </a>
+                <a href="news-detail-4.html" class="related-card">
+                    <div class="related-image" style="background: url('images/office.jpg') center/cover;"></div>
+                    <div class="related-content">
+                        <div class="related-date">2023年2月</div>
+                        <h3>德科集团全球首席执行官马思翰一行到访北京国际人力</h3>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <h3><span>●</span> FESCO</h3>
+                <p>北京国际人力资本集团股份有限公司<br>
+                中国第一家人力资源服务机构<br>
+                股票代码：600861</p>
+            </div>
+            <div class="footer-links">
+                <h4>快速链接</h4>
+                <ul>
+                    <li><a href="index.html#about">关于我们</a></li>
+                    <li><a href="index.html#services">主营业务</a></li>
+                    <li><a href="index.html#history">发展历程</a></li>
+                    <li><a href="news.html">新闻动态</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>投资者关系</h4>
+                <ul>
+                    <li><a href="investor.html">公司简介</a></li>
+                    <li><a href="#">股票信息</a></li>
+                    <li><a href="#">公告财报</a></li>
+                    <li><a href="contact.html">联系我们</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>联系我们</h4>
+                <ul>
+                    <li><a href="contact.html">业务热线</a></li>
+                    <li><a href="career.html">加入我们</a></li>
+                    <li><a href="#">总部地址</a></li>
+                    <li><a href="#">官方微信</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2024 北京国际人力资本集团股份有限公司 版权所有</p>
+            <div>
+                <a href="#" style="color: var(--medium-gray); margin-right: 20px;">隐私政策</a>
+                <a href="#" style="color: var(--medium-gray);">使用条款</a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

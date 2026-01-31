@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>德科集团到访 - 北京国际人力资本集团</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root { --primary-red: #E60012; --light-gray: #F5F5F7; --medium-gray: #86868B; --dark-gray: #1D1D1F; --white: #FFFFFF; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Helvetica Neue', 'PingFang SC', 'Microsoft YaHei', sans-serif; color: var(--dark-gray); line-height: 1.8; background: var(--white); }
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 80px;
+            background: rgba\(255, 255, 255, 0\.8\);
+            backdrop-filter: saturate\(180%\) blur\(20px\);
+            -webkit-backdrop-filter: saturate\(180%\) blur\(20px\);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 32px;
+            border-bottom: 1px solid rgba\(0, 0, 0, 0\.1\);
+        }
+
+        .nav-logo { display: flex; align-items: center; }
+        .nav-logo img { height: 56px; width: auto; }
+        .nav-links { display: flex; gap: 40px; list-style: none; }
+        .nav-links a { text-decoration: none; color: var(--dark-gray); font-size: 16px; font-weight: 500; opacity: 0.8; transition: opacity 0.3s; }
+        .nav-links a:hover { opacity: 1; }
+        .breadcrumb { padding: 120px 24px 40px; max-width: 900px; margin: 0 auto; font-size: 16px; color: var(--medium-gray); }
+        .breadcrumb a { color: var(--primary-red); text-decoration: none; }
+        .article-header { max-width: 900px; margin: 0 auto; padding: 0 24px 40px; }
+        .article-meta { font-size: 16px; color: var(--primary-red); margin-bottom: 20px; }
+        .article-header h1 { font-size: 16px; font-weight: 500; line-height: 1.2; margin-bottom: 32px; }
+        .article-info { display: flex; gap: 40px; font-size: 16px; color: var(--medium-gray); }
+        .featured-image { max-width: 1200px; margin: 0 auto; padding: 0 24px 60px; }
+        .featured-image img { width: 100%; height: auto; border-radius: 24px; }
+        .article-content { max-width: 800px; margin: 0 auto; padding: 0 24px 80px; font-size: 18px; }
+        .article-content p { margin-bottom: 24px; text-align: justify; }
+        .article-content h2 { font-size: 16px; font-weight: 500; margin: 48px 0 24px; }
+        .article-content ul { margin: 24px 0; padding-left: 24px; }
+        .article-content li { margin-bottom: 12px; }
+        .related-news { background: var(--light-gray); padding: 100px 24px; }
+        .related-container { max-width: 1200px; margin: 0 auto; }
+        .section-header { margin-bottom: 48px; }
+        .section-header h2 { font-size: 16px; font-weight: 500; }
+        .related-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+        .related-card { background: var(--white); border-radius: 20px; overflow: hidden; transition: all 0.3s ease; text-decoration: none; color: inherit; display: block; }
+        .related-card:hover { transform: translateY(-8px); box-shadow: 0 12px 40px rgba(0, 0, 0, 0.1); }
+        .related-image { height: 80px; background: var(--light-gray); display: flex; align-items: center; justify-content: center; font-size: 48px; }
+        .related-content { padding: 28px; }
+        .related-date { font-size: 14px; color: var(--primary-red); margin-bottom: 10px; }
+        .related-content h3 { font-size: 16px; font-weight: 500; line-height: 1.4; }
+        footer { background: var(--light-gray); padding: 80px 24px 40px; }
+        .footer-content { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 60px; margin-bottom: 60px; }
+        .footer-brand h3 { font-size: 16px; font-weight: 500; margin-bottom: 16px; }
+        .footer-brand h3 span { color: var(--primary-red); }
+        .footer-brand p { font-size: 14px; color: var(--medium-gray); line-height: 1.7; }
+        .footer-links h4 { font-size: 16px; font-weight: 500; margin-bottom: 20px; }
+        .footer-links ul { list-style: none; }
+        .footer-links li { margin-bottom: 12px; }
+        .footer-links a { text-decoration: none; color: var(--medium-gray); font-size: 14px; transition: color 0.3s; }
+        .footer-links a:hover { color: var(--primary-red); }
+        .footer-bottom { max-width: 1200px; margin: 0 auto; padding-top: 40px; border-top: 1px solid rgba(0, 0, 0, 0.1); display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--medium-gray); }
+        @media (max-width: 1024px) { .related-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 768px) { .article-header h1 { font-size: 32px; } .related-grid { grid-template-columns: 1fr; } .footer-content { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="index.html" class="nav-logo">
+            <img src="images/brand-logo.png" alt="FESCO">
+        </a>
+        <ul class="nav-links">
+            <li><a href="index.html#about">关于我们</a></li>
+            <li><a href="index.html#services">主营业务</a></li>
+            <li><a href="index.html#history">发展历程</a></li>
+            <li><a href="news.html">新闻动态</a></li>
+            <li><a href="investor.html">投资者关系</a></li>
+            <li><a href="career.html">人才招聘</a></li>
+            <li><a href="contact.html">联系我们</a></li>
+        </ul>
+    </nav>
+    <section class="breadcrumb">
+        <a href="index.html">首页</a> / <a href="news.html">新闻动态</a> / 新闻详情
+    </section>
+    <section class="article-header">
+        <div class="article-meta">2023年2月16日</div>
+        <h1>德科集团全球首席执行官马思翰一行到访北京国际人力</h1>
+        <div class="article-info">
+            <span>来源：FESCO</span>
+            <span>阅读：2,345次</span>
+        </div>
+    </section>
+    <section class="featured-image">
+        <img src="images/office.jpg" alt="德科集团到访">
+    </section>
+    <article class="article-content">
+        <p>近日，德科集团（The Adecco Group）全球首席执行官马思翰（Alain Dehaze）一行到访北京国际人力资本集团，双方就深化战略合作、推动业务创新等议题进行了深入交流。</p>
+        <p>作为北京国际人力的重要战略合作伙伴，德科集团与FESCO的合资合作已成为中国人力资源服务行业国际化实践的典范。此次马思翰先生的到访，进一步巩固了双方的战略合作关系。</p>
+        <h2>战略合作展望</h2>
+        <p>双方就以下方面达成战略共识：</p>
+        <ul>
+            <li>深化在中国市场的业务合作</li>
+            <li>共享全球资源和服务网络</li>
+            <li>推动人力资源服务创新</li>
+            <li>拓展国际市场合作机会</li>
+        </ul>
+        <p>北京国际人力表示，将继续与德科集团携手并进，共同推动中国人力资源服务行业的发展，为客户企业提供更加专业、高效的人力资源服务解决方案。</p>
+    </article>
+    <section class="related-news">
+        <div class="related-container">
+            <div class="section-header">
+                <h2>相关新闻</h2>
+            </div>
+            <div class="related-grid">
+                <a href="news-detail-1.html" class="related-card">
+                    <div class="related-image" style="background: url('images/news-1.jpg') center/cover;"></div>
+                    <div class="related-content">
+                        <div class="related-date">2026年1月</div>
+                        <h3>北京国际人力与顺禧基金开展座谈交流，共谋协同发展新篇章</h3>
+                    </div>
+                </a>
+                <a href="news-detail-2.html" class="related-card">
+                    <div class="related-image" style="background: url('images/team-meeting.jpg') center/cover;"></div>
+                    <div class="related-content">
+                        <div class="related-date">2026年1月</div>
+                        <h3>北京国管党委理论学习中心组前往北京国际人力开展调研</h3>
+                    </div>
+                </a>
+                <a href="news-detail-3.html" class="related-card">
+                    <div class="related-image" style="background: url('images/news-1.jpg') center/cover;"></div>
+                    <div class="related-content">
+                        <div class="related-date">2024年12月</div>
+                        <h3>北京国际人力荣获"2024年上市公司文化建设优秀实践案例"奖项</h3>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <h3><span>●</span> FESCO</h3>
+                <p>北京国际人力资本集团股份有限公司<br>中国第一家人力资源服务机构<br>股票代码：600861</p>
+            </div>
+            <div class="footer-links">
+                <h4>快速链接</h4>
+                <ul>
+                    <li><a href="index.html#about">关于我们</a></li>
+                    <li><a href="index.html#services">主营业务</a></li>
+                    <li><a href="index.html#history">发展历程</a></li>
+                    <li><a href="news.html">新闻动态</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>投资者关系</h4>
+                <ul>
+                    <li><a href="investor.html">公司简介</a></li>
+                    <li><a href="#">股票信息</a></li>
+                    <li><a href="#">公告财报</a></li>
+                    <li><a href="contact.html">联系我们</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>联系我们</h4>
+                <ul>
+                    <li><a href="contact.html">业务热线</a></li>
+                    <li><a href="career.html">加入我们</a></li>
+                    <li><a href="#">总部地址</a></li>
+                    <li><a href="#">官方微信</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2024 北京国际人力资本集团股份有限公司 版权所有</p>
+        </div>
+    </footer>
+</body>
+</html>

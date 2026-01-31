@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>投资者关系 - 北京国际人力资本集团</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root { --primary-red: #E60012; --light-gray: #F5F5F7; --medium-gray: #86868B; --dark-gray: #1D1D1F; --white: #FFFFFF; }
+        html { scroll-behavior: smooth; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Helvetica Neue', 'PingFang SC', 'Microsoft YaHei', sans-serif; color: var(--dark-gray); line-height: 1.5; background: var(--white); }
+        nav { position: fixed; top: 0; left: 0; right: 0; height: 80px; background: rgba(255, 255, 255, 0.8); backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px); z-index: 1000; display: flex; align-items: center; justify-content: space-between; padding: 0 32px; border-bottom: 1px solid rgba(0, 0, 0, 0.1); }
+        .nav-logo { display: flex; align-items: center; }
+        .nav-logo img { height: 72px; width: auto; }
+        .nav-links { display: flex; gap: 40px; list-style: none; }
+        .nav-links a { text-decoration: none; color: var(--dark-gray); font-size: 16px; font-weight: 500; opacity: 0.8; transition: opacity 0.3s; }
+        .nav-links a:hover { opacity: 1; }
+        .page-header { padding: 140px 24px 60px; text-align: center; background: linear-gradient(180deg, var(--white) 0%, var(--light-gray) 100%); }
+        .page-header h1 { font-size: 48px; font-weight: 700; margin-bottom: 16px; }
+        .page-header p { font-size: 18px; color: var(--medium-gray); }
+        .stock-info { background: var(--dark-gray); color: var(--white); padding: 60px 24px; }
+        .stock-container { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px; text-align: center; }
+        .stock-item { padding: 20px; }
+        .stock-label { font-size: 16px; color: rgba(255, 255, 255, 0.7); margin-bottom: 12px; }
+        .stock-value { font-size: 40px; font-weight: 700; }
+        .stock-value span { color: var(--primary-red); }
+        .section { padding: 100px 24px; max-width: 1200px; margin: 0 auto; }
+        .section-header { text-align: center; margin-bottom: 60px; }
+        .section-header h2 { font-size: 36px; font-weight: 700; margin-bottom: 16px; }
+        .section-header p { font-size: 18px; color: var(--medium-gray); }
+        .info-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px; }
+        .info-card { background: var(--light-gray); padding: 48px; border-radius: 24px; }
+        .info-card h3 { font-size: 28px; font-weight: 600; margin-bottom: 24px; display: flex; align-items: center; gap: 12px; }
+        .info-card ul { list-style: none; margin-top: 20px; }
+        .info-card li { padding: 16px 0; border-bottom: 1px solid rgba(0, 0, 0, 0.1); font-size: 17px; }
+        .info-card li strong { color: var(--primary-red); }
+        .docs-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+        .doc-card { background: var(--white); border: 1px solid rgba(0, 0, 0, 0.1); padding: 40px 32px; border-radius: 16px; text-align: center; transition: all 0.3s ease; }
+        .doc-card:hover { border-color: var(--primary-red); transform: translateY(-4px); }
+        .doc-icon { font-size: 56px; margin-bottom: 20px; }
+        .doc-card h4 { font-size: 20px; font-weight: 600; margin-bottom: 12px; }
+        .doc-card p { font-size: 16px; color: var(--medium-gray); margin-bottom: 24px; }
+        .doc-btn { display: inline-block; padding: 14px 32px; background: var(--primary-red); color: var(--white); text-decoration: none; border-radius: 24px; font-size: 16px; font-weight: 600; }
+        footer { background: var(--light-gray); padding: 80px 24px 40px; }
+        .footer-content { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 60px; margin-bottom: 60px; }
+        .footer-brand h3 { font-size: 24px; font-weight: 700; margin-bottom: 16px; }
+        .footer-brand h3 span { color: var(--primary-red); }
+        .footer-brand p { font-size: 14px; color: var(--medium-gray); line-height: 1.7; }
+        .footer-links h4 { font-size: 14px; font-weight: 600; margin-bottom: 20px; }
+        .footer-links ul { list-style: none; }
+        .footer-links li { margin-bottom: 12px; }
+        .footer-links a { text-decoration: none; color: var(--medium-gray); font-size: 14px; }
+        .footer-links a:hover { color: var(--primary-red); }
+        .footer-bottom { max-width: 1200px; margin: 0 auto; padding-top: 40px; border-top: 1px solid rgba(0, 0, 0, 0.1); display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--medium-gray); }
+        @media (max-width: 1024px) { .stock-container { grid-template-columns: repeat(2, 1fr); } .docs-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 768px) { .info-grid { grid-template-columns: 1fr; } .docs-grid { grid-template-columns: 1fr; } .footer-content { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="index.html" class="nav-logo"><img src="images/brand-logo.png" alt="FESCO"></a>
+        <ul class="nav-links">
+            <li><a href="index.html#about">关于我们</a></li>
+            <li><a href="index.html#services">主营业务</a></li>
+            <li><a href="index.html#history">发展历程</a></li>
+            <li><a href="news.html">新闻动态</a></li>
+            <li><a href="investor.html">投资者关系</a></li>
+            <li><a href="career.html">人才招聘</a></li>
+            <li><a href="contact.html">联系我们</a></li>
+        </ul>
+    </nav>
+    <section class="page-header"><h1>投资者关系</h1><p>上海证券交易所主板上市 · 股票代码：600861</p></section>
+    <section class="stock-info">
+        <div class="stock-container">
+            <div class="stock-item"><div class="stock-label">股票简称</div><div class="stock-value"><span>北京人力</span></div></div>
+            <div class="stock-item"><div class="stock-label">股票代码</div><div class="stock-value"><span>600861</span></div></div>
+            <div class="stock-item"><div class="stock-label">上市时间</div><div class="stock-value"><span>2023年</span></div></div>
+            <div class="stock-item"><div class="stock-label">交易所</div><div class="stock-value"><span>上海证券</span></div></div>
+        </div>
+    </section>
+    <section class="section">
+        <div class="section-header"><h2>公司概况</h2><p>了解 FESCO 的基本信息与治理结构</p></div>
+        <div class="info-grid">
+            <div class="info-card">
+                <h3>📋 公司信息</h3>
+                <ul>
+                    <li><strong>公司名称：</strong>北京国际人力资本集团股份有限公司</li>
+                    <li><strong>英文名称：</strong>FESCO Group Co., Ltd.</li>
+                    <li><strong>股票简称：</strong>北京人力</li>
+                    <li><strong>股票代码：</strong>600861</li>
+                    <li><strong>上市地点：</strong>上海证券交易所主板</li>
+                    <li><strong>上市时间：</strong>2023年</li>
+                </ul>
+            </div>
+            <div class="info-card">
+                <h3>🏛️ 治理结构</h3>
+                <ul>
+                    <li><strong>法定代表人：</strong>王一谔</li>
+                    <li><strong>董事会秘书：</strong>邢彪</li>
+                    <li><strong>注册资本：</strong>23.52亿元人民币</li>
+                    <li><strong>员工人数：</strong>数千人</li>
+                    <li><strong>总部地址：</strong>北京市朝阳区</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+    <section class="section" style="background: var(--light-gray); margin: 0; max-width: 100%;">
+        <div style="max-width: 1200px; margin: 0 auto;">
+            <div class="section-header"><h2>公告财报</h2><p>查看公司最新公告与财务报告</p></div>
+            <div class="docs-grid">
+                <div class="doc-card"><div class="doc-icon">📊</div><h4>2024年年度报告</h4><p>年度报告 · 2024年12月</p><a href="pdfs/fesco-annual-report-2024.pdf" class="doc-btn" download>下载PDF</a></div>
+                <div class="doc-card"><div class="doc-icon">📈</div><h4>2024年三季报</h4><p>季度报告 · 2024年10月</p><a href="pdfs/fesco-q3-2024.pdf" class="doc-btn" download>下载PDF</a></div>
+                <div class="doc-card"><div class="doc-icon">📑</div><h4>2024年中报</h4><p>半年度报告 · 2024年8月</p><a href="pdfs/fesco-h1-2024.pdf" class="doc-btn" download>下载PDF</a></div>
+                <div class="doc-card"><div class="doc-icon">📋</div><h4>2024年一季报</h4><p>季度报告 · 2024年4月</p><a href="pdfs/fesco-q1-2024.pdf" class="doc-btn" download>下载PDF</a></div>
+                <div class="doc-card"><div class="doc-icon">⚖️</div><h4>公司章程</h4><p>公司治理 · 2023年</p><a href="pdfs/fesco-articles.pdf" class="doc-btn" download>下载PDF</a></div>
+                <div class="doc-card"><div class="doc-icon">📞</div><h4>投资者联络</h4><p>联系我们 · 持续更新</p><a href="contact.html" class="doc-btn">查看详情</a></div>
+            </div>
+        </div>
+    </section>
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand"><h3><span>FESCO</span></h3><p>北京国际人力资本集团股份有限公司<br>中国第一家人力资源服务机构<br>股票代码：600861</p></div>
+            <div class="footer-links"><h4>快速链接</h4><ul>
+                <li><a href="index.html#about">关于我们</a></li>
+                <li><a href="index.html#services">主营业务</a></li>
+                <li><a href="index.html#history">发展历程</a></li>
+                <li><a href="news.html">新闻动态</a></li>
+            </ul></div>
+            <div class="footer-links"><h4>投资者关系</h4><ul>
+                <li><a href="#">公司简介</a></li>
+                <li><a href="#">股票信息</a></li>
+                <li><a href="#">公告财报</a></li>
+                <li><a href="contact.html">联系我们</a></li>
+            </ul></div>
+            <div class="footer-links"><h4>联系我们</h4><ul>
+                <li><a href="contact.html">业务热线</a></li>
+                <li><a href="career.html">加入我们</a></li>
+                <li><a href="#">总部地址</a></li>
+            </ul></div>
+        </div>
+        <div class="footer-bottom"><p>© 2024 北京国际人力资本集团股份有限公司 版权所有</p></div>
+    </footer>
+</body>
+</html>

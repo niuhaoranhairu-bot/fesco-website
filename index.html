@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FESCO - 北京国际人力资本集团</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-red: #E60012;
+            --light-gray: #F5F5F7;
+            --medium-gray: #86868B;
+            --dark-gray: #1D1D1F;
+            --white: #FFFFFF;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Helvetica Neue', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            color: var(--dark-gray);
+            line-height: 1.5;
+            background: var(--white);
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 80px;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: saturate(180%) blur(20px);
+            -webkit-backdrop-filter: saturate(180%) blur(20px);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 32px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-logo img {
+            height: 72px;
+            width: auto;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark-gray);
+            font-size: 16px;
+            font-weight: 500;
+            opacity: 0.8;
+            transition: opacity 0.3s;
+        }
+
+        .nav-links a:hover {
+            opacity: 1;
+        }
+
+        .hero {
+            height: 100vh;
+            min-height: 680px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 140px 24px 60px;
+            background: url('images/hero-bg.jpg') center/cover no-repeat;
+            background-color: var(--light-gray);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(255, 255, 255, 0.85);
+            z-index: 1;
+        }
+
+        .hero > * {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 72px;
+            font-weight: 700;
+            line-height: 1.07;
+            letter-spacing: -0.005em;
+            margin-bottom: 24px;
+            max-width: 900px;
+        }
+
+        .hero h1 span {
+            color: var(--primary-red);
+        }
+
+        .hero p {
+            font-size: 28px;
+            color: var(--dark-gray);
+            margin-bottom: 40px;
+            max-width: 800px;
+            white-space: nowrap;
+        }
+
+        .hero-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 24px;
+            background: var(--primary-red);
+            color: var(--white);
+            text-decoration: none;
+            border-radius: 980px;
+            font-size: 17px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .hero-btn:hover {
+            background: #cc0010;
+            transform: scale(1.02);
+        }
+
+        .section {
+            padding: 140px 24px 100px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .section-header h2 {
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .section-header p {
+            font-size: 21px;
+            color: var(--medium-gray);
+            max-width: 680px;
+            margin: 0 auto;
+        }
+
+        .about {
+            background: var(--white);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .about-content h3 {
+            font-size: 32px;
+            font-weight: 600;
+            margin-bottom: 24px;
+        }
+
+        .about-content p {
+            font-size: 17px;
+            color: var(--medium-gray);
+            margin-bottom: 20px;
+            line-height: 1.8;
+            text-align: justify;
+        }
+
+        .about-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 32px;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 48px 32px;
+            background: var(--light-gray);
+            border-radius: 24px;
+            min-width: 180px;
+        }
+
+        .stat-number {
+            font-size: 56px;
+            font-weight: 700;
+            color: var(--primary-red);
+            line-height: 1;
+            margin-bottom: 8px;
+        }
+
+        .stat-label {
+            font-size: 17px;
+            color: var(--medium-gray);
+        }
+
+        .services {
+            background: var(--light-gray);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+        }
+
+        .service-card {
+            background: var(--white);
+            padding: 40px 32px;
+            border-radius: 24px;
+            text-align: center;
+            transition: all 0.4s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .service-icon {
+            width: 64px;
+            height: 64px;
+            background: var(--light-gray);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 24px;
+            font-size: 28px;
+        }
+
+        .service-card h4 {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .service-card p {
+            font-size: 14px;
+            color: var(--medium-gray);
+            line-height: 1.6;
+        }
+
+        .history {
+            background: var(--white);
+        }
+
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 100%;
+            background: var(--light-gray);
+        }
+
+        .timeline-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 60px;
+            position: relative;
+        }
+
+        .timeline-item:nth-child(odd) {
+            flex-direction: row-reverse;
+        }
+
+        .timeline-content {
+            width: calc(50% - 40px);
+            padding: 24px;
+            background: var(--light-gray);
+            border-radius: 16px;
+        }
+
+        .timeline-year {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--primary-red);
+            margin-bottom: 8px;
+        }
+
+        .timeline-content h4 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .timeline-content p {
+            font-size: 14px;
+            color: var(--medium-gray);
+        }
+
+        .timeline-dot {
+            width: 16px;
+            height: 16px;
+            background: var(--primary-red);
+            border-radius: 50%;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .vision {
+            background: var(--dark-gray);
+            color: var(--white);
+            text-align: center;
+        }
+
+        .vision .section-header h2 {
+            color: var(--white);
+        }
+
+        .vision .section-header p {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .vision-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+        }
+
+        .vision-card {
+            padding: 48px 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            text-align: center;
+        }
+
+        .vision-card h4 {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            color: var(--primary-red);
+        }
+
+        .vision-card p {
+            font-size: 17px;
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.7;
+        }
+
+        footer {
+            background: var(--light-gray);
+            padding: 80px 24px 40px;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 60px;
+            margin-bottom: 60px;
+        }
+
+        .footer-brand h3 {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .footer-brand h3 span {
+            color: var(--primary-red);
+        }
+
+        .footer-brand p {
+            font-size: 14px;
+            color: var(--medium-gray);
+            line-height: 1.7;
+        }
+
+        .footer-links h4 {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            text-decoration: none;
+            color: var(--medium-gray);
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary-red);
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-top: 40px;
+            border-top: 1px solid rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+            color: var(--medium-gray);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate {
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        @media (max-width: 1024px) {
+            .services-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 40px;
+            }
+
+            .hero p {
+                font-size: 20px;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .vision-cards {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-links {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-logo">
+            <img src="images/brand-logo.png" alt="FESCO">
+        </div>
+        <ul class="nav-links">
+            <li><a href="#about">关于我们</a></li>
+            <li><a href="#services">主营业务</a></li>
+            <li><a href="#history">发展历程</a></li>
+            <li><a href="news.html">新闻动态</a></li>
+            <li><a href="investor.html">投资者关系</a></li>
+            <li><a href="career.html">人才招聘</a></li>
+            <li><a href="contact.html">联系我们</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>北京国际人力资本集团</h1>
+        <p>中国第一家人力资源服务机构，最可信赖的全球人力资源服务伙伴</p>
+        <a href="#about" class="hero-btn">
+            了解更多 →
+        </a>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section about">
+        <div class="section-header">
+            <h2>关于我们</h2>
+            <p>四十余年深耕人力资源服务行业，致力于为社会实现人才市场高效配置</p>
+        </div>
+        <div class="about-grid">
+            <div class="about-content">
+                <h3>FESCO · 北京国际人力</h3>
+                <p>北京国际人力资本集团股份有限公司（简称"北京国际人力"，品牌"FESCO"），前身为北京市友谊商业服务总公司，成立于1979年10月29日，是中国第一家人力资源服务机构。</p>
+                <p>作为中国体量最大的综合性人力资源服务企业之一，FESCO 开创了中国人力资源服务行业国际化实践的先河，与瑞士德科集团（Adecco）开展合资合作，服务网络覆盖全国400余座城市，触达100余个国家和地区。</p>
+            </div>
+            <div class="about-stats">
+                <div class="stat-item">
+                    <div class="stat-number">40+</div>
+                    <div class="stat-label">年行业经验</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">100万+</div>
+                    <div class="stat-label">服务人才数</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">400+</div>
+                    <div class="stat-label">城市服务网络</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">100+</div>
+                    <div class="stat-label">国家和地区</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="section services">
+        <div class="section-header">
+            <h2>主营业务</h2>
+            <p>全方位人力资源服务解决方案，助力企业降本增效</p>
+        </div>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon">📋</div>
+                <h4>人事管理服务</h4>
+                <p>员工档案管理、劳动合同管理、社保公积金办理等</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🔄</div>
+                <h4>业务外包服务</h4>
+                <p>业务流程外包、人才外包、项目外包等</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">💰</div>
+                <h4>薪酬福利服务</h4>
+                <p>薪资代发、福利管理、弹性福利方案等</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🏥</div>
+                <h4>健康管理服务</h4>
+                <p>员工体检、健康保险、心理健康咨询等</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🎯</div>
+                <h4>招聘猎头服务</h4>
+                <p>人才招聘、高端猎头、人才测评等</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">⚡</div>
+                <h4>灵活用工服务</h4>
+                <p>弹性用工、兼职服务、劳务派遣等</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🌏</div>
+                <h4>企业出海服务</h4>
+                <p>海外用工、跨境人力资源服务</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">📚</div>
+                <h4>职业教育</h4>
+                <p>职业培训、技能认证、在线学习等</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- History Section -->
+    <section id="history" class="section history">
+        <div class="section-header">
+            <h2>发展历程</h2>
+            <p>四十年风雨兼程，与中国人力资源服务行业共同成长</p>
+        </div>
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <div class="timeline-year">1979.10</div>
+                    <h4>公司成立</h4>
+                    <p>北京市友谊商业服务总公司成立，开启中国人力资源服务行业先河</p>
+                </div>
+                <div class="timeline-dot"></div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <div class="timeline-year">1979.11</div>
+                    <h4>历史性时刻</h4>
+                    <p>派出第一名中国雇员，开创中国人力资源服务行业先河</p>
+                </div>
+                <div class="timeline-dot"></div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <div class="timeline-year">1980</div>
+                    <h4>行业标准制定</h4>
+                    <p>首次制定《聘用中国员工合同》，独家负责外国企业人员聘用</p>
+                </div>
+                <div class="timeline-dot"></div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <div class="timeline-year">1995</div>
+                    <h4>业务扩展</h4>
+                    <p>扩展全国服务网络，业务范围覆盖更多城市</p>
+                </div>
+                <div class="timeline-dot"></div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <div class="timeline-year">2000</div>
+                    <h4>品牌升级</h4>
+                    <p>正式启用"FESCO"品牌，开启品牌化运营新篇章</p>
+                </div>
+                <div class="timeline-dot"></div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <div class="timeline-year">2010</div>
+                    <h4>国际化合作</h4>
+                    <p>与瑞士德科集团（Adecco）开展合资合作</p>
+                </div>
+                <div class="timeline-dot"></div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <div class="timeline-year">2020</div>
+                    <h4>数字化转型</h4>
+                    <p>全面推进数字化服务升级，打造智慧人力服务生态</p>
+                </div>
+                <div class="timeline-dot"></div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <div class="timeline-year">2023</div>
+                    <h4>上市里程碑</h4>
+                    <p>登陆上海证券交易所主板，股票代码600861</p>
+                </div>
+                <div class="timeline-dot"></div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <div class="timeline-year">2024</div>
+                    <h4>战略升级</h4>
+                    <p>发布新版使命愿景，开启全球化发展新征程</p>
+                </div>
+                <div class="timeline-dot"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Vision Section -->
+    <section id="vision" class="section vision">
+        <div class="section-header">
+            <h2>使命愿景</h2>
+            <p>作为中国人力资源服务行业领军企业，我们始终不忘初心</p>
+        </div>
+        <div class="vision-cards">
+            <div class="vision-card">
+                <h4>使命</h4>
+                <p>为社会实现人才市场高效配置，为企业提升人力资本商业价值，为员工提供幸福职场生活体验</p>
+            </div>
+            <div class="vision-card">
+                <h4>愿景</h4>
+                <p>成为最可信赖的全球人力资源服务伙伴</p>
+            </div>
+            <div class="vision-card">
+                <h4>价值观</h4>
+                <p>诚信、创新、客户至上、追求卓越</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <h3><span>FESCO</span></h3>
+                <p>北京国际人力资本集团股份有限公司<br>
+                中国第一家人力资源服务机构<br>
+                股票代码：600861</p>
+            </div>
+            <div class="footer-links">
+                <h4>快速链接</h4>
+                <ul>
+                    <li><a href="index.html#about">关于我们</a></li>
+                    <li><a href="index.html#services">主营业务</a></li>
+                    <li><a href="index.html#history">发展历程</a></li>
+                    <li><a href="news.html">新闻动态</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>投资者关系</h4>
+                <ul>
+                    <li><a href="investor.html">公司简介</a></li>
+                    <li><a href="#">股票信息</a></li>
+                    <li><a href="#">公告财报</a></li>
+                    <li><a href="contact.html">联系我们</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>人才发展</h4>
+                <ul>
+                    <li><a href="career.html">社会招聘</a></li>
+                    <li><a href="#">校园招聘</a></li>
+                    <li><a href="#">员工福利</a></li>
+                    <li><a href="contact.html">培训发展</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>联系我们</h4>
+                <ul>
+                    <li><a href="contact.html">服务热线</a></li>
+                    <li><a href="contact.html">在线留言</a></li>
+                    <li><a href="#">总部地址</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2024 北京国际人力资本集团股份有限公司 版权所有</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Navigation background on scroll
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                nav.style.background = 'rgba(255, 255, 255, 0.95)';
+            } else {
+                nav.style.background = 'rgba(255, 255, 255, 0.8)';
+            }
+        });
+    </script>
+</body>
+</html>

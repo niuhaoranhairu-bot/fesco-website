@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>人才招聘 - 北京国际人力资本集团</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root { --primary-red: #E60012; --light-gray: #F5F5F7; --medium-gray: #86868B; --dark-gray: #1D1D1F; --white: #FFFFFF; }
+        html { scroll-behavior: smooth; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Helvetica Neue', 'PingFang SC', 'Microsoft YaHei', sans-serif; color: var(--dark-gray); line-height: 1.5; background: var(--white); }
+        nav { position: fixed; top: 0; left: 0; right: 0; height: 80px; background: rgba(255, 255, 255, 0.8); backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px); z-index: 1000; display: flex; align-items: center; justify-content: space-between; padding: 0 32px; border-bottom: 1px solid rgba(0, 0, 0, 0.1); }
+        .nav-logo { display: flex; align-items: center; }
+        .nav-logo img { height: 72px; width: auto; }
+        .nav-links { display: flex; gap: 40px; list-style: none; }
+        .nav-links a { text-decoration: none; color: var(--dark-gray); font-size: 16px; font-weight: 500; opacity: 0.8; transition: opacity 0.3s; }
+        .nav-links a:hover { opacity: 1; }
+        .page-header { padding: 140px 24px 80px; text-align: center; background: linear-gradient(180deg, var(--white) 0%, var(--light-gray) 100%); }
+        .page-header h1 { font-size: 48px; font-weight: 700; margin-bottom: 16px; }
+        .page-header p { font-size: 18px; color: var(--medium-gray); max-width: 600px; margin: 0 auto; }
+        .culture { padding: 80px 24px; max-width: 1200px; margin: 0 auto; }
+        .culture-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+        .culture-card { text-align: center; padding: 48px 40px; background: var(--light-gray); border-radius: 24px; }
+        .culture-icon { font-size: 64px; margin-bottom: 24px; }
+        .culture-card h3 { font-size: 26px; font-weight: 700; margin-bottom: 16px; }
+        .culture-card p { font-size: 17px; color: var(--medium-gray); line-height: 1.7; }
+        .jobs-section { padding: 80px 24px; background: var(--light-gray); }
+        .jobs-container { max-width: 1200px; margin: 0 auto; }
+        .section-header { text-align: center; margin-bottom: 60px; }
+        .section-header h2 { font-size: 36px; font-weight: 700; margin-bottom: 16px; }
+        .section-header p { font-size: 18px; color: var(--medium-gray); }
+        .job-filters { display: flex; gap: 16px; margin-bottom: 40px; flex-wrap: wrap; }
+        .filter-btn { padding: 10px 24px; background: var(--white); border: 1px solid rgba(0, 0, 0, 0.1); border-radius: 20px; font-size: 14px; cursor: pointer; transition: all 0.3s; }
+        .filter-btn:hover, .filter-btn.active { background: var(--primary-red); color: var(--white); border-color: var(--primary-red); }
+        .jobs-list { display: grid; gap: 20px; }
+        .job-card { background: var(--white); padding: 40px; border-radius: 16px; display: flex; justify-content: space-between; align-items: center; transition: all 0.3s ease; }
+        .job-card:hover { transform: translateX(8px); box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1); }
+        .job-info h3 { font-size: 24px; font-weight: 700; margin-bottom: 12px; }
+        .job-meta { display: flex; gap: 32px; color: var(--medium-gray); font-size: 16px; }
+        .job-meta span { display: flex; align-items: center; gap: 8px; }
+        .job-btn { padding: 16px 40px; background: var(--primary-red); color: var(--white); text-decoration: none; border-radius: 24px; font-size: 17px; font-weight: 600; }
+        .benefits { padding: 80px 24px; max-width: 1200px; margin: 0 auto; }
+        .benefits-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+        .benefit-item { text-align: center; padding: 32px 24px; background: var(--white); border: 1px solid rgba(0, 0, 0, 0.08); border-radius: 16px; }
+        .benefit-icon { font-size: 36px; margin-bottom: 16px; }
+        .benefit-item h4 { font-size: 16px; font-weight: 600; margin-bottom: 8px; }
+        .benefit-item p { font-size: 13px; color: var(--medium-gray); }
+        footer { background: var(--light-gray); padding: 80px 24px 40px; }
+        .footer-content { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 60px; margin-bottom: 60px; }
+        .footer-brand h3 { font-size: 24px; font-weight: 700; margin-bottom: 16px; }
+        .footer-brand h3 span { color: var(--primary-red); }
+        .footer-brand p { font-size: 14px; color: var(--medium-gray); line-height: 1.7; }
+        .footer-links h4 { font-size: 14px; font-weight: 600; margin-bottom: 20px; }
+        .footer-links ul { list-style: none; }
+        .footer-links li { margin-bottom: 12px; }
+        .footer-links a { text-decoration: none; color: var(--medium-gray); font-size: 14px; }
+        .footer-links a:hover { color: var(--primary-red); }
+        .footer-bottom { max-width: 1200px; margin: 0 auto; padding-top: 40px; border-top: 1px solid rgba(0, 0, 0, 0.1); display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--medium-gray); }
+        @media (max-width: 1024px) { .culture-grid { grid-template-columns: repeat(2, 1fr); } .benefits-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 768px) { .culture-grid { grid-template-columns: 1fr; } .benefits-grid { grid-template-columns: 1fr; } .job-card { flex-direction: column; align-items: flex-start; gap: 20px; } .footer-content { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="index.html" class="nav-logo"><img src="images/brand-logo.png" alt="FESCO"></a>
+        <ul class="nav-links">
+            <li><a href="index.html#about">关于我们</a></li>
+            <li><a href="index.html#services">主营业务</a></li>
+            <li><a href="index.html#history">发展历程</a></li>
+            <li><a href="news.html">新闻动态</a></li>
+            <li><a href="investor.html">投资者关系</a></li>
+            <li><a href="career.html">人才招聘</a></li>
+            <li><a href="contact.html">联系我们</a></li>
+        </ul>
+    </nav>
+    <section class="page-header"><h1>加入FESCO</h1><p>与最优秀的人力资源服务团队一起，成就职场梦想，创造无限可能</p></section>
+    <section class="culture">
+        <div class="culture-grid">
+            <div class="culture-card"><div class="culture-icon">🎯</div><h3>使命驱动</h3><p>作为中国人力资源服务行业领军企业，我们致力于为社会实现人才市场高效配置</p></div>
+            <div class="culture-card"><div class="culture-icon">🌟</div><h3>创新发展</h3><p>持续创新服务模式，引领行业变革，为客户创造更大价值</p></div>
+            <div class="culture-card"><div class="culture-icon">🤝</div><h3>合作共赢</h3><p>与员工、客户、合作伙伴共同成长，构建人力资源服务生态系统</p></div>
+        </div>
+    </section>
+    <section class="jobs-section">
+        <div class="jobs-container">
+            <div class="section-header"><h2>热招职位</h2><p>多个岗位等你来挑战</p></div>
+            <div class="job-filters">
+                <button class="filter-btn active">全部</button>
+                <button class="filter-btn">北京</button>
+                <button class="filter-btn">上海</button>
+                <button class="filter-btn">深圳</button>
+                <button class="filter-btn">销售</button>
+                <button class="filter-btn">技术</button>
+                <button class="filter-btn">运营</button>
+            </div>
+            <div class="jobs-list">
+                <div class="job-card">
+                    <div class="job-info">
+                        <h3>高级客户经理</h3>
+                        <div class="job-meta"><span>📍 北京</span><span>💼 销售</span><span>📋 3-5年经验</span></div>
+                    </div>
+                    <a href="#" class="job-btn">投递简历</a>
+                </div>
+                <div class="job-card">
+                    <div class="job-info">
+                        <h3>产品经理</h3>
+                        <div class="job-meta"><span>📍 北京</span><span>💼 产品</span><span>📋 3-5年经验</span></div>
+                    </div>
+                    <a href="#" class="job-btn">投递简历</a>
+                </div>
+                <div class="job-card">
+                    <div class="job-info">
+                        <h3>人力资源顾问</h3>
+                        <div class="job-meta"><span>📍 上海</span><span>💼 咨询</span><span>📋 2-4年经验</span></div>
+                    </div>
+                    <a href="#" class="job-btn">投递简历</a>
+                </div>
+                <div class="job-card">
+                    <div class="job-info">
+                        <h3>Java开发工程师</h3>
+                        <div class="job-meta"><span>📍 深圳</span><span>💼 技术</span><span>📋 2-5年经验</span></div>
+                    </div>
+                    <a href="#" class="job-btn">投递简历</a>
+                </div>
+                <div class="job-card">
+                    <div class="job-info">
+                        <h3>运营专员</h3>
+                        <div class="job-meta"><span>📍 北京</span><span>💼 运营</span><span>📋 1-3年经验</span></div>
+                    </div>
+                    <a href="#" class="job-btn">投递简历</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="benefits">
+        <div class="section-header"><h2>员工福利</h2><p>全方位关怀，让每一位员工都能安心工作、快乐生活</p></div>
+        <div class="benefits-grid">
+            <div class="benefit-item"><div class="benefit-icon">💰</div><h4>竞争力的薪酬</h4><p>完善薪酬体系，绩效奖金，年终激励</p></div>
+            <div class="benefit-item"><div class="benefit-icon">🏥</div><h4>全面保障</h4><p>五险一金，补充医疗，定期体检</p></div>
+            <div class="benefit-item"><div class="benefit-icon">📚</div><h4>成长发展</h4><p>系统培训，晋升通道，轮岗机会</p></div>
+            <div class="benefit-item"><div class="benefit-icon">🎉</div><h4>员工关怀</h4><p>节日福利，团建活动，员工关怀假</p></div>
+        </div>
+    </section>
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand"><h3><span>FESCO</span></h3><p>北京国际人力资本集团股份有限公司<br>中国第一家人力资源服务机构<br>股票代码：600861</p></div>
+            <div class="footer-links"><h4>快速链接</h4><ul><li><a href="index.html#about">关于我们</a></li><li><a href="index.html#services">主营业务</a></li><li><a href="index.html#history">发展历程</a></li><li><a href="news.html">新闻动态</a></li></ul></div>
+            <div class="footer-links"><h4>投资者关系</h4><ul><li><a href="investor.html">公司简介</a></li><li><a href="#">股票信息</a></li><li><a href="#">公告财报</a></li><li><a href="contact.html">联系我们</a></li></ul></div>
+            <div class="footer-links"><h4>联系我们</h4><ul><li><a href="contact.html">业务热线</a></li><li><a href="career.html">加入我们</a></li><li><a href="#">总部地址</a></li></ul></div>
+        </div>
+        <div class="footer-bottom"><p>© 2024 北京国际人力资本集团股份有限公司 版权所有</p></div>
+    </footer>
+</body>
+</html>
